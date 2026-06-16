@@ -1,0 +1,139 @@
+use ecommerce;
+
+--Creating Customer Table
+--------------------------
+CREATE TABLE capstonecustomer (
+    customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    email VARCHAR(100) UNIQUE,
+    phone VARCHAR(15),
+    address TEXT,
+    city VARCHAR(50),
+    country VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+--Creating products table:
+--------------------------
+CREATE TABLE capstoneproducts (
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    product_name VARCHAR(100),
+    category VARCHAR(50),
+    price DECIMAL(10,2),
+    stock_quantity INT,
+    rating DECIMAL(3,2),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+Creating Orders Table
+--------------------
+CREATE TABLE capstoneorders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id INT,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    total_amount DECIMAL(10,2),
+    status ENUM('Pending', 'Shipped', 'Delivered', 'Cancelled') DEFAULT 'Pending',
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id));
+Creating Order Details Table:
+----------------------------
+CREATE TABLE capstoneorder_details (
+    order_detail_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT,
+    product_id INT,
+    quantity INT,
+    subtotal DECIMAL(10,2),
+    FOREIGN KEY (order_id) REFERENCES capstoneorders(order_id),
+    FOREIGN KEY (product_id) REFERENCES capstoneproducts(product_id)
+);
+
+--Inserting Customer details values in to CUSTOMER Table:
+--------------------------------------------------------
+INSERT INTO capstonecustomer (first_name, last_name, email, phone, address, city, country) VALUES
+('John', 'Doe', 'john.doe@email.com', '1234567890', '123 Main St', 'New York', 'USA'),
+('Alice', 'Smith', 'alice.smith@email.com', '2345678901', '456 Elm St', 'Los Angeles', 'USA'),
+('Michael', 'Johnson', 'michael.johnson@email.com', '3456789012', '789 Pine St', 'Chicago', 'USA'),
+('Emma', 'Williams', 'emma.williams@email.com', '4567890123', '321 Oak St', 'Houston', 'USA'),
+('Oliver', 'Brown', 'oliver.brown@email.com', '5678901234', '654 Maple St', 'Phoenix', 'USA'),
+('Sophia', 'Jones', 'sophia.jones@email.com', '6789012345', '987 Birch St', 'Philadelphia', 'USA'),
+('Liam', 'Garcia', 'liam.garcia@email.com', '7890123456', '741 Cedar St', 'San Antonio', 'USA'),
+('Isabella', 'Martinez', 'isabella.martinez@email.com', '8901234567', '852 Spruce St', 'San Diego', 'USA'),
+('Noah', 'Davis', 'noah.davis@email.com', '9012345678', '963 Willow St', 'Dallas', 'USA'),
+('Mia', 'Rodriguez', 'mia.rodriguez@email.com', '0123456789', '147 Palm St', 'San Jose', 'USA');
+
+--Inserting Product details values in to PRODUCT Table:
+---------------------------------------------------------
+
+INSERT INTO capstoneproducts (product_name, category, price, stock_quantity, rating) VALUES
+('iPhone 14', 'Electronics', 999.99, 50, 4.8),
+('Samsung Galaxy S22', 'Electronics', 899.99, 40, 4.7),
+('MacBook Pro 16', 'Electronics', 2499.99, 30, 4.9),
+('Dell XPS 13', 'Electronics', 1299.99, 20, 4.6),
+('Sony WH-1000XM4', 'Accessories', 349.99, 100, 4.8),
+('Apple Watch Series 8', 'Wearables', 429.99, 70, 4.7),
+('Samsung Galaxy Watch 5', 'Wearables', 329.99, 60, 4.5),
+('Nintendo Switch', 'Gaming', 299.99, 80, 4.9),
+('PlayStation 5', 'Gaming', 499.99, 25, 4.9),
+('Xbox Series X', 'Gaming', 499.99, 30, 4.8),
+('Bose QuietComfort 45', 'Accessories', 299.99, 90, 4.7),
+('Google Pixel 7', 'Electronics', 599.99, 45, 4.6),
+('Amazon Echo Dot', 'Smart Home', 49.99, 150, 4.5),
+('Samsung 55 QLED TV', 'Electronics', 1299.99, 20, 4.8),
+('LG 65 OLED TV', 'Electronics', 1999.99, 15, 4.9);
+
+--Inserting Orders values in to ORDER Table:
+-------------------------------------------------------
+
+INSERT INTO capstoneorders (customer_id, total_amount, status) VALUES
+(1, 1999.98, 'Shipped'),
+(2, 899.99, 'Pending'),
+(3, 2499.99, 'Delivered'),
+(4, 1299.99, 'Shipped'),
+(5, 349.99, 'Pending'),
+(6, 429.99, 'Cancelled'),
+(7, 299.99, 'Delivered'),
+(8, 499.99, 'Shipped'),
+(9, 499.99, 'Pending'),
+(10, 1299.99, 'Delivered');
+
+--Inserting Ordersdetails values in to ORDERDETAILS Table:
+----------------------------------------------------
+
+INSERT INTO capstoneorder_details (order_id, product_id, quantity, subtotal) VALUES
+(1, 1, 2, 1999.98),
+(2, 2, 1, 899.99),
+(3, 3, 1, 2499.99),
+(4, 4, 1, 1299.99),
+(5, 5, 1, 349.99),
+(6, 6, 1, 429.99),
+(7, 7, 1, 299.99),
+(8, 8, 1, 499.99),
+(9, 9, 1, 499.99),
+(10, 10, 1, 1299.99);
+
+--VIEWING the inserted values in all the tables specified above:
+---------------------------------------------------------------
+
+select * from capstonecustomer;
+select * from capstoneproducts;
+select * from capstoneorders;
+select * from capstoneorder_details;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
