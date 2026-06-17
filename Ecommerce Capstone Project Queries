@@ -1,0 +1,17 @@
+Write a SQL query to calculate the total revenue generated per month from delivered orders. 
+The query should return the month and the total revenue, sorted in descending order by month.
+
+select customer_id,order_id,sum(total_amount)as TotRevenue,order_date from capstoneorders 
+where status ='Delivered'
+group by order_id
+order by order_date desc;
+------------------------------------------------------------------------------------------------
+Write a SQL query to find the top 5 best-selling products based on the total quantity sold.
+The query should return the product name and the total number of units sold, sorted in descending order.
+
+select p.product_id,p.product_name,cd.quantity,sum(cd.subtotal) as Total  from capstoneproducts p
+left join capstoneorder_details cd
+on cd.product_id = p.product_id
+group by p.product_name,cd.quantity,cd.subtotal,p.product_id
+order by Total desc limit 5;
+-------------------------------------------------------------------------
