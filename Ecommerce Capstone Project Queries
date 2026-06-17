@@ -46,7 +46,11 @@ left join capstonecustomer cu
 on co.customer_id =cu.customer_id
 where co.status='Delivered';
 ------------------------------------------------------------------------------------------------------------
+Retrieve a list of order IDs and statuses for orders that are either 'Delivered' or 'Pending'. 
+Ensure duplicate records are removed.
 
+select distinct(order_id),status from capstoneorders where status='Delivered' or status='Pending';
+--------------------------------------------------------------------------------------------------
 
 
 
