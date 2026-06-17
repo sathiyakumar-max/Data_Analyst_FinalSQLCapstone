@@ -39,7 +39,12 @@ from  capstoneorders
 group by customer_id;
 
 ---------------------------------------------------------------------------------------------
+Write a query to display the order ID, customer name, order total, and order status for all delivered orders.
 
+select co.order_id,cu.first_name,cu.last_name,co.total_amount  from capstoneorders co
+left join capstonecustomer cu
+on co.customer_id =cu.customer_id ;
+------------------------------------------------------------------------------------------------------------
 
 
 
