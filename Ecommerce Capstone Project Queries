@@ -30,5 +30,17 @@ Write a SQL query to retrieve the names of all products that are currently out o
 
 select product_name from capstoneproducts where stock_quantity ='0';
 ----------------------------------------------------------------------------------------------
+Write a query to rank customers based on their total purchase amount and display only the top 3 customers. 
+If two customers have the same total spent, they should have the same rank.
+
+select customer_id,sum(total_amount) as total,
+RANK()over(order by sum(total_amount) desc)as Total_Amount
+from  capstoneorders
+group by customer_id;
+
+---------------------------------------------------------------------------------------------
+
+
+
 
 
