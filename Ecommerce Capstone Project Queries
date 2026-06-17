@@ -15,3 +15,15 @@ on cd.product_id = p.product_id
 group by p.product_name,cd.quantity,cd.subtotal,p.product_id
 order by Total desc limit 5;
 -------------------------------------------------------------------------
+Write a SQL query to find the customer who has spent the most on purchases.
+The query should return the customer's first name, last name,
+and the total amount they have spent, sorted in descending order, and display only the highest spender
+
+select cs.first_name,cs.last_name,sum(c.total_amount) as total from capstonecustomer cs
+left join capstoneorders c
+on cs.customer_id = c.customer_id 
+group by cs.first_name,cs.last_name,c.total_amount 
+order by total desc
+limit 1;
+-------------------------------------------------------------------------------------------
+
