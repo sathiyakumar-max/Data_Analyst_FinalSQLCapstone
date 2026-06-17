@@ -26,4 +26,9 @@ group by cs.first_name,cs.last_name,c.total_amount
 order by total desc
 limit 1;
 -------------------------------------------------------------------------------------------
+Write a SQL query to retrieve the names of all products that are currently out of stock (i.e., have a stock quantity of zero).
+
+select product_name from capstoneproducts where stock_quantity ='0';
+----------------------------------------------------------------------------------------------
+
 
